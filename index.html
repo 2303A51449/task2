@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 2 - Intermediate Web Dev</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-logo">Varshitha<span>.</span></div>
+    <ul class="nav-links">
+      <li><a href="#form-section">Contact Form</a></li>
+      <li><a href="#todo-section">To-Do List</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO BANNER -->
+  
+
+  <!-- CONTACT FORM SECTION -->
+  <section class="form-section" id="form-section">
+
+    <h2 class="section-title">Contact Form with Validation</h2>
+
+    <div class="form-wrapper">
+      <form id="contactForm" novalidate>
+
+        <div class="form-grid">
+
+          <!-- Name -->
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="Enter your full name">
+            <span class="error-msg" id="nameError">Name is required.</span>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter your email">
+            <span class="error-msg" id="emailError">Enter a valid email.</span>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="text" id="phone" placeholder="Enter your phone number">
+            <span class="error-msg" id="phoneError">Enter a valid 10-digit phone number.</span>
+          </div>
+
+          <!-- Subject -->
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" placeholder="Enter subject">
+            <span class="error-msg" id="subjectError">Subject is required.</span>
+          </div>
+
+        </div>
+
+        <!-- Message -->
+        <div class="form-group full-width">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="Write your message here..."></textarea>
+          <span class="error-msg" id="messageError">Message must be at least 10 characters.</span>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="validateForm()">Send Message</button>
+
+        <!-- Success Message -->
+        <div class="success-msg" id="successMsg">
+          ✅ Message sent successfully! We'll get back to you soon.
+        </div>
+
+      </form>
+    </div>
+  </section>
+
+  <!-- RESPONSIVE LAYOUT SECTION (Flexbox + Grid) -->
+  <section class="layout-section" id="layout-section">
+    <h2 class="section-title">Responsive Layout — Flexbox &amp; Grid</h2>
+
+    <!-- Flexbox Navigation Example -->
+    <p class="sub-heading">Flexbox Navigation Bar</p>
+    <div class="flex-navbar">
+      <div class="flex-logo">MyBrand</div>
+      <div class="flex-links">
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Projects</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="flex-btn">Hire Me</div>
+    </div>
+
+    <!-- CSS Grid Content Area -->
+    <p class="sub-heading" style="margin-top: 2.5rem;">CSS Grid Content Cards</p>
+    <div class="grid-content">
+      <div class="grid-card">
+        <div class="grid-icon">🌐</div>
+        <h3>HTML</h3>
+        <p>The structure and skeleton of every webpage. Uses tags to define content.</p>
+      </div>
+      <div class="grid-card">
+        <div class="grid-icon">🎨</div>
+        <h3>CSS</h3>
+        <p>The styling layer. Controls colors, fonts, spacing, layout and animations.</p>
+      </div>
+      <div class="grid-card">
+        <div class="grid-icon">⚡</div>
+        <h3>JavaScript</h3>
+        <p>The behaviour layer. Adds interactivity, logic and dynamic content.</p>
+      </div>
+      <div class="grid-card">
+        <div class="grid-icon">📱</div>
+        <h3>Responsive</h3>
+        <p>Makes the webpage look great on all screen sizes using media queries.</p>
+      </div>
+      <div class="grid-card">
+        <div class="grid-icon">🗄️</div>
+        <h3>Flexbox</h3>
+        <p>A CSS layout model to align and distribute items in a row or column.</p>
+      </div>
+      <div class="grid-card">
+        <div class="grid-icon">📐</div>
+        <h3>CSS Grid</h3>
+        <p>A powerful 2D layout system for creating complex responsive layouts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TO-DO LIST SECTION -->
+  <section class="todo-section" id="todo-section">
+    <h2 class="section-title">Dynamic To-Do List</h2>
+
+    <div class="todo-wrapper">
+
+      <!-- Add Task Input -->
+      <div class="todo-input-row">
+        <input type="text" id="todoInput" placeholder="Add a new task..." onkeypress="handleEnter(event)">
+        <button class="btn-add" onclick="addTask()">+ Add Task</button>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="todo-filters">
+        <button class="filter-btn active" onclick="filterTasks('all', this)">All</button>
+        <button class="filter-btn" onclick="filterTasks('active', this)">Active</button>
+        <button class="filter-btn" onclick="filterTasks('completed', this)">Completed</button>
+      </div>
+
+      <!-- Task List -->
+      <ul class="todo-list" id="todoList">
+        <!-- Tasks are added here by JavaScript -->
+      </ul>
+
+      <!-- Task Count -->
+      <div class="todo-footer">
+        <span id="taskCount">0 tasks remaining</span>
+        <button class="btn-clear" onclick="clearCompleted()">Clear Completed</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+ 
+
+  <script src="script.js"></script>
+</body>
+</html>
